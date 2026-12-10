@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Scan &amp; Resize</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 74px 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #0866f5;
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(8, 102, 245, 0.18);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 10px 12px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62px;
+      background: #0f172a;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 7px 8px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 10px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: #0866f5;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title" id="headerTitle">Photo • Sign</h1>
+  </header>
+
+  <main>
+    <section id="panel-photo" class="tab-panel active">
+      <div id="photo-studio-root"></div>
+    </section>
+
+    <section id="panel-scanner" class="tab-panel">
+      <div id="doc-scanner-root"></div>
+    </section>
+
+    <section id="panel-pdf" class="tab-panel">
+      <div id="pdf-toolkit-root"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-target="panel-photo" data-label="Photo • Sign">Photo•Sign</button>
+    <button type="button" class="nav-btn" data-target="panel-scanner" data-label="Scanner">Scanner</button>
+    <button type="button" class="nav-btn" data-target="panel-pdf" data-label="PDF">PDF</button>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    (function () {
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      const headerTitle = document.getElementById('headerTitle');
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          navBtns.forEach((b) => b.classList.remove('active'));
+          panels.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          const targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.classList.add('active');
+          if (headerTitle) headerTitle.textContent = btn.getAttribute('data-label') || 'Scan & Resize';
+        });
+      });
+    })();
+  </script>
+
+  <script src="photo-sign.js" defer></script>
+  <script src="doc-scanner.js" defer></script>
+  <script src="pdf-toolkit.js" defer></script>
+</body>
+</html>
